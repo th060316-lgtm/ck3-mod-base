@@ -1,0 +1,491 @@
+#################################################
+# Trade Company Headquarters buildings (domicile buildings)
+#
+# Grammar: 1.20.0.4 common/domiciles/buildings/_domicile_buildings.info
+# and 00_estate_buildings.txt. All buildings automatically inherit the
+# character modifiers of the previous building in the same chain.
+#
+# Effect channels and values follow the 1.21 trade post / merchant
+# company data confirmed in research/trade-post-spec-from-code.md:
+# - domicile_monthly_gold_add / domicile_monthly_gold_mult /
+#   domicile_monthly_prestige_add are the domicile income channels.
+# - trade_capacity_add and trade_competitiveness_add are the trade
+#   modifiers the 1.21 headquarters buildings supply (spec 1.2 / 3.1).
+# - trade_good_need grammar follows the 1.21 building example
+#   (macro-survey-20261226.md): trade_good_need = { trade_good_category
+#   = ... amount = ... modifiers = { ... } }, plus
+#   can_be_filled_multiple_times from the trade_consulate example.
+#   Categories used here (luxury_items, food) are confirmed in the spec.
+# Costs follow the 1.21 trade post cost ladder (50/75/125/200/300).
+# Construction time (180 days) and asset reuse (estate graphics) are
+# provisional placeholders, NOT confirmed values.
+#################################################
+
+
+tphq_main_01 = {
+	slot_type = main
+	internal_slots = 2
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	cost = { gold = 50 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.1
+		domicile_external_slots_capacity_add = 1
+		trade_competitiveness_add = 2
+	}
+	ai_value = { value = 100 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_villa.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_main_02 = {
+	slot_type = main
+	internal_slots = 3
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_main_01
+	cost = { gold = 100 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.15
+		domicile_external_slots_capacity_add = 2
+	}
+	ai_value = { value = 100 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_villa.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_main_03 = {
+	slot_type = main
+	internal_slots = 4
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_main_02
+	cost = { gold = 200 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.2
+		domicile_external_slots_capacity_add = 3
+	}
+	
+	trade_good_need = {
+		trade_good_category = food
+		amount = 1
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			county_opinion_add = 1
+			domicile_monthly_prestige_add = 0.05
+		}
+	}
+	ai_value = { value = 100 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_villa.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_main_04 = {
+	slot_type = main
+	internal_slots = 5
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_main_03
+	cost = { gold = 400 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.3
+		domicile_external_slots_capacity_add = 4
+	}
+	
+	trade_good_need = {
+		trade_good_category = food
+		amount = 2
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			county_opinion_add = 1
+			domicile_monthly_prestige_add = 0.05
+		}
+	}
+	ai_value = { value = 100 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_villa.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_office_01 = {
+	slot_type = internal
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_main_01
+	cost = { gold = 50 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.05
+		trade_capacity_add = 1
+	}
+	ai_value = { value = 50 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_office_02 = {
+	slot_type = internal
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_office_01
+	cost = { gold = 75 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.10
+		trade_capacity_add = 1
+	}
+	ai_value = { value = 50 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_office_03 = {
+	slot_type = internal
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_office_02
+	cost = { gold = 125 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.15
+		trade_capacity_add = 2
+	}
+	ai_value = { value = 50 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_office_04 = {
+	slot_type = internal
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_office_03
+	cost = { gold = 200 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.20
+		trade_capacity_add = 2
+	}
+	ai_value = { value = 50 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_warehouse_01 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	cost = { gold = 50 }
+	character_modifier = {
+		trade_capacity_add = 1
+	}
+	ai_value = { value = 40 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_warehouse_02 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_warehouse_01
+	cost = { gold = 75 }
+	character_modifier = {
+		trade_capacity_add = 2
+	}
+	ai_value = { value = 40 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_warehouse_03 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_warehouse_02
+	cost = { gold = 125 }
+	character_modifier = {
+		trade_capacity_add = 3
+	}
+	ai_value = { value = 40 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_warehouse_04 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_warehouse_03
+	cost = { gold = 200 }
+	character_modifier = {
+		trade_capacity_add = 4
+	}
+	ai_value = { value = 40 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_treasury_01 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	cost = { gold = 50 }
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.02
+	}
+	ai_value = { value = 40 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_treasury_02 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_treasury_01
+	cost = { gold = 75 }
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.04
+	}
+	ai_value = { value = 40 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_treasury_03 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_treasury_02
+	cost = { gold = 125 }
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.06
+	}
+	ai_value = { value = 40 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_treasury_04 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_treasury_03
+	cost = { gold = 200 }
+	character_modifier = {
+		domicile_monthly_gold_mult = 0.08
+	}
+	ai_value = { value = 40 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_watchtower_01 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	cost = { gold = 50 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.05
+	}
+	province_modifier = {
+		fort_level = 1
+	}
+	ai_value = { value = 30 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_watchtower_02 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_watchtower_01
+	cost = { gold = 75 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.10
+	}
+	province_modifier = {
+		fort_level = 2
+	}
+	ai_value = { value = 30 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_watchtower_03 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_watchtower_02
+	cost = { gold = 125 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.15
+	}
+	province_modifier = {
+		fort_level = 3
+	}
+	ai_value = { value = 30 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_watchtower_04 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_watchtower_03
+	cost = { gold = 200 }
+	character_modifier = {
+		domicile_monthly_gold_add = 0.20
+	}
+	province_modifier = {
+		fort_level = 4
+	}
+	ai_value = { value = 30 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_consulate_01 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	cost = { gold = 50 }
+	character_modifier = {
+		domicile_monthly_prestige_add = 0.05
+	}
+	trade_good_need = {
+		trade_good_category = luxury_items
+		amount = 1
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			county_opinion_add = 1
+			domicile_monthly_prestige_add = 0.05
+		}
+	}
+	ai_value = { value = 30 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_consulate_02 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_consulate_01
+	cost = { gold = 75 }
+	character_modifier = {
+		domicile_monthly_prestige_add = 0.10
+	}
+	trade_good_need = {
+		trade_good_category = luxury_items
+		amount = 2
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			county_opinion_add = 1
+			domicile_monthly_prestige_add = 0.05
+		}
+	}
+	ai_value = { value = 30 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_consulate_03 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_consulate_02
+	cost = { gold = 125 }
+	character_modifier = {
+		domicile_monthly_prestige_add = 0.15
+	}
+	trade_good_need = {
+		trade_good_category = luxury_items
+		amount = 3
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			county_opinion_add = 1
+			domicile_monthly_prestige_add = 0.05
+		}
+	}
+	ai_value = { value = 30 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}
+
+tphq_consulate_04 = {
+	construction_time = 180
+	allowed_domicile_types = { trade_company_hq }
+	previous_building = tphq_consulate_03
+	cost = { gold = 200 }
+	character_modifier = {
+		domicile_monthly_prestige_add = 0.20
+	}
+	trade_good_need = {
+		trade_good_category = luxury_items
+		amount = 4
+		can_be_filled_multiple_times = 1
+		modifiers = {
+			county_opinion_add = 1
+			domicile_monthly_prestige_add = 0.05
+		}
+	}
+	ai_value = { value = 30 }
+	asset = {
+			icon = "gfx/interface/icons/domicile_building/domicile_building_office.dds"
+			texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine.dds"
+			intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_villa_byzantine_mask.png"
+		}
+}

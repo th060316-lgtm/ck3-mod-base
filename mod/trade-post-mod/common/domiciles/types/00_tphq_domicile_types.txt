@@ -1,0 +1,150 @@
+#################################################
+# Trade Company Headquarters - single domicile type
+#
+# Design basis (user decision, 2026-12-26):
+# - Engine/base game: CK3 1.21.0.3. Building grammar: 1.20.0.4.
+# - The 1.21 trade posts (branch offices held in other rulers' lands)
+#   are NOT reproduced. Their headquarters role is consolidated into
+#   this single domicile type, following the role that the 1.21
+#   domicile type "merchant_company" already plays for merchant
+#   families (see research/trade-post-spec-from-code.md, section 6).
+#
+# Grammar reference: 1.20.0.4 common/domiciles/types/00_domicile_types.txt
+# (estate / camp) and _domicile_types.info.
+# Fields taken from the 1.21 merchant_company description in the spec:
+# culture_and_faith = yes, acumen = yes, base external slots = 4,
+# manual move with cost/cooldown, trade invalidation on move start.
+# NOTE: illustration/icon/map pin textures reuse 1.20.0.4 camp/estate
+# assets as placeholders. Move cost/cooldown values are provisional.
+#################################################
+
+trade_company_hq = {
+	# Gate mirrors the 1.21 patrician check: the engine trigger
+	# can_have_trade_posts is what qualifies a character for trade
+	# posts in 1.21 (spec section 2.1). Assignment of this domicile
+	# type to merchant family titles happens on the title-type side
+	# of the 1.21 base game and is not part of this file.
+	allowed_for_character = {
+		can_have_trade_posts = yes
+	}
+
+	rename_window = primary_title
+
+	illustration = "gfx/interface/illustrations/event_scenes/ep3_camp_arid_terrain.dds"
+	icon = "gfx/interface/icons/flat_icons/flat_camp.dds"
+	map_pin_texture = "gfx/interface/icons/map_icons/map_icon_camp.dds"
+	map_pin_anchor = up
+	map_pin_lobby = yes
+
+	culture_and_faith = yes
+	acumen = yes
+
+	can_move_manually = yes
+	move_cooldown = { days = 365 }
+	move_cost = {
+		gold = 100
+	}
+
+	# Moving the headquarters invalidates its trade, as with the
+	# 1.21 merchant_company domicile (spec section 4.3).
+	on_move_start = {
+		owner = {
+			gdp_move_company_invalidate_trade_effect = yes
+		}
+	}
+
+	base_external_slots = 4
+
+	domicile_building_slots = {
+		main_slot = {
+			slot_type = main
+			position = { 29% 4% }
+			size = { 28% 52% }
+
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/laamp_building_empty_slot_green.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/laamp_building_empty_slot_green_mask.png"
+			}
+
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine_mask.png"
+			}
+		}
+
+		external_slot_1 = {
+			position = { 19.7% 5.5% }
+			size = { 15% 30% }
+
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_grassland_empty_05.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_grassland_empty_05_mask.png"
+			}
+
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine_mask.png"
+			}
+		}
+
+		external_slot_2 = {
+			position = { 49.0% 2.5% }
+			size = { 15% 30% }
+
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_grassland_empty_05.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_grassland_empty_05_mask.png"
+			}
+
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine_mask.png"
+			}
+		}
+
+		external_slot_3 = {
+			position = { 63.0% 5.5% }
+			size = { 15% 30% }
+
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_grassland_empty_05.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_grassland_empty_05_mask.png"
+			}
+
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine_mask.png"
+			}
+		}
+
+		external_slot_4 = {
+			position = { 5.0% 8.0% }
+			size = { 15% 30% }
+
+			empty_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_grassland_empty_05.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_grassland_empty_05_mask.png"
+			}
+
+			construction_slot_asset = {
+				icon = "gfx/interface/icons/flat_icons/plus.dds"
+				texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine.dds"
+				intersectionmask_texture = "gfx/interface/window_domiciles/estate_building_construction_byzantine_mask.png"
+			}
+		}
+	}
+
+	domicile_asset = {
+		background = "gfx/interface/window_domiciles/estate_background_green_terrain.dds"
+		foreground = "gfx/interface/window_domiciles/estate_background_green_terrain_foreground.dds"
+	}
+}
